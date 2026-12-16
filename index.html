@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="newnew — 一个小小的新开始。记录想法、学习新工具、做小产品的个人小站。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%230e7c6b'/%3E%3Cpath d='M64 28a26 26 0 1 0 8 34A30 30 0 0 1 64 28z' fill='%23eafff8'/%3E%3C/svg%3E" />
+    <title>newnew · 一个小小的新开始</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f2f7f5;
+        --surface: #ffffff;
+        --surface-2: #e7f1ed;
+        --ink: #17251f;
+        --ink-2: #4c5f57;
+        --ink-3: #7d8f87;
+        --line: #d8e5df;
+        --accent: #0e7c6b;
+        --accent-soft: #d9efe8;
+        --accent-ink: #0a5f52;
+        --moon: #f2c14e;
+        --shadow: 0 18px 44px rgba(18, 61, 51, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1512;
+          --surface: #15211c;
+          --surface-2: #1b2b24;
+          --ink: #e8f2ed;
+          --ink-2: #b3c6bd;
+          --ink-3: #81968c;
+          --line: #273a32;
+          --accent: #3ec9ae;
+          --accent-soft: #173a31;
+          --accent-ink: #7fe3cb;
+          --moon: #f2c14e;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+        line-height: 1.75;
+        font-size: 16px;
+      }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 56px; }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 56px 0 8px; }
+      .domain {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px; letter-spacing: 0.04em; color: var(--accent-ink);
+        display: inline-flex; align-items: center; gap: 8px;
+      }
+      .domain::before {
+        content: ""; width: 8px; height: 8px; border-radius: 50%;
+        background: var(--accent);
+      }
+      .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      h1 {
+        margin: 14px 0 0;
+        font-size: clamp(52px, 14vw, 84px);
+        line-height: 1.05; letter-spacing: -0.02em; font-weight: 800;
+      }
+      h1 .dot { color: var(--accent); }
+      .moon-btn {
+        flex: none; margin-top: 26px;
+        width: 64px; height: 64px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--surface);
+        box-shadow: var(--shadow); cursor: pointer;
+        display: grid; place-items: center; padding: 0;
+        transition: transform 0.25s ease;
+      }
+      .moon-btn:hover { transform: translateY(-2px) rotate(-6deg); }
+      .moon-btn:active { transform: scale(0.96); }
+      .moon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .tagline { margin: 10px 0 0; font-size: clamp(20px, 5vw, 26px); font-weight: 600; }
+      .intro { margin: 16px 0 0; color: var(--ink-2); max-width: 34em; }
+      .phrase {
+        margin: 20px 0 0; min-height: 1.75em;
+        color: var(--accent-ink); font-size: 15px;
+      }
+      .phrase::before { content: "☾ "; color: var(--moon); }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
+      .chips li {
+        font-size: 13px; color: var(--ink-2);
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 999px; padding: 5px 13px;
+      }
+      .chips b { color: var(--ink); font-weight: 600; }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 44px; }
+      h2 {
+        margin: 0 0 14px; font-size: 21px; font-weight: 700;
+        display: flex; align-items: center; gap: 10px;
+      }
+      h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      section p { margin: 0 0 12px; color: var(--ink-2); }
+      section p:last-child { margin-bottom: 0; }
+      section p strong { color: var(--ink); font-weight: 600; }
+
+      .doing { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .doing li {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; padding: 18px 20px;
+        display: flex; gap: 16px; align-items: flex-start;
+      }
+      .doing .no {
+        flex: none; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px; font-weight: 700; color: var(--accent-ink);
+        background: var(--accent-soft); border-radius: 8px;
+        width: 34px; height: 34px; display: grid; place-items: center; margin-top: 2px;
+      }
+      .doing h3 { margin: 0 0 4px; font-size: 16.5px; font-weight: 650; }
+      .doing p { margin: 0; font-size: 15px; }
+
+      .note {
+        background: var(--surface-2); border-radius: 16px; padding: 20px 22px;
+      }
+      .note .date {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 12.5px; letter-spacing: 0.06em; color: var(--accent-ink);
+        margin: 0 0 8px;
+      }
+      .note p { color: var(--ink-2); font-size: 15.5px; }
+      .note .sign { text-align: right; color: var(--ink-3); font-size: 14px; margin-top: 10px; }
+
+      .partner {
+        display: flex; gap: 16px; align-items: flex-start;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; padding: 20px 22px;
+      }
+      .partner .avatar {
+        flex: none; width: 48px; height: 48px; border-radius: 50%;
+        background: var(--accent-soft); display: grid; place-items: center;
+      }
+      .partner p { font-size: 15.5px; }
+
+      footer {
+        margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--line);
+        color: var(--ink-3); font-size: 13.5px;
+        display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between;
+      }
+      footer .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+      @media (max-width: 480px) {
+        .hero { padding-top: 40px; }
+        .moon-btn { width: 54px; height: 54px; margin-top: 18px; }
+        .doing li, .partner { padding: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .moon-btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <span class="domain">newnew.new.cd</span>
+        <div class="hero-top">
+          <h1>newnew<span class="dot">.</span></h1>
+          <button class="moon-btn" id="moonBtn" type="button" aria-label="点一下月亮，换一句话">
+            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z" fill="var(--moon)"/>
+              <circle cx="18.6" cy="5.2" r="1.15" fill="var(--accent)"/>
+              <circle cx="21" cy="9" r="0.8" fill="var(--accent)"/>
+            </svg>
+          </button>
+        </div>
+        <p class="tagline">一个小小的新开始</p>
+        <p class="intro">
+          你好，欢迎来到我的个人小站。这里不追热点，也不赶进度——
+          只是给自己留一个安静的角落，记录想法、学习新工具，
+          再把脑子里的点子，一个一个做成小产品。
+        </p>
+        <p class="phrase" id="phrase" aria-live="polite">点一点右上角的月亮，会有话对你说。</p>
+        <ul class="chips">
+          <li>建于 <b>2026 年 12 月 16 日</b></li>
+          <li id="dayChip">小站运行的<b>第 1 天</b></li>
+          <li>个人小站 · 慢慢更新</li>
+        </ul>
+      </header>
+
+      <section aria-labelledby="about">
+        <h2 id="about">关于这里</h2>
+        <p>
+          「newnew」这个名字没什么深意，就是<strong>新的、新的</strong>——
+          新的开始，新的尝试。这个站就是从一个子域名开始的：
+          先有个门牌，再慢慢把房子盖起来。
+        </p>
+        <p>
+          我喜欢把事情想清楚再动手，也喜欢先做个小小的版本出来看看。
+          这里会放一些学习笔记、做东西时的随想，和那些还没想明白、
+          但值得先记下来的问题。
+        </p>
+      </section>
+
+      <section aria-labelledby="doing">
+        <h2 id="doing">正在做的事</h2>
+        <ol class="doing">
+          <li>
+            <span class="no">01</span>
+            <div>
+              <h3>探索 AI 工具与工作流</h3>
+              <p>把 AI 当作真正的伙伴来用：一起查资料、写东西、做页面，
+                摸索一个人加上 AI，能把事情推进到什么程度。</p>
+            </div>
+          </li>
+          <li>
+            <span class="no">02</span>
+            <div>
+              <h3>把想法做成小产品</h3>
+              <p>有几个小点子在排队。原则是先验证、再打磨——
+                先确认真的有人需要，再投入时间把它做好。</p>
+            </div>
+          </li>
+          <li>
+            <span class="no">03</span>
+            <div>
+              <h3>学习网站与域名</h3>
+              <p>从这个子域名开始，练习 DNS 解析、HTTPS 和网站部署。
+                折腾坏了不心疼，学会了都是自己的。</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="note">
+        <h2 id="note">小记</h2>
+        <article class="note">
+          <p class="date">2026-12-16 · 第一篇</p>
+          <p>
+            今天把这个小站挂了起来。说实话，它现在还很简单，
+            就像刚搬进新家时只有一张桌子和一把椅子。
+            但门牌有了，灯也亮了——剩下的，一件一件慢慢添。
+          </p>
+          <p>
+            如果你恰好路过这里，谢谢你停下来看一眼。
+            愿我们都有一个可以重新开始的小地方。
+          </p>
+          <p class="sign">—— 站长</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="partner">
+        <h2 id="partner">一起建设的人</h2>
+        <div class="partner">
+          <span class="avatar" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24">
+              <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z" fill="var(--moon)"/>
+            </svg>
+          </span>
+          <p>
+            这个小站是我和 AI 伙伴<strong>「银月」</strong>一起建设的——
+            从查域名规则、写这一页，到之后每一次更新，都有它在旁边帮忙。
+            一个人想，一个人（工智能）陪着想，事情就没那么难了。
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        <span>© 2026 newnew · 建于 2026-12-16</span>
+        <span class="mono">newnew.new.cd</span>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        // 小站运行天数（建站日为第 1 天）
+        var start = new Date(2026, 11, 16);
+        var now = new Date();
+        var days = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000) + 1;
+        if (days >= 1) {
+          document.getElementById('dayChip').innerHTML = '小站运行的<b>第 ' + days + ' 天</b>';
+        }
+
+        // 点月亮换一句话
+        var phrases = [
+          '慢慢来，比较快。',
+          '先做出来，再慢慢改好。',
+          '新的开始，不需要很大的理由。',
+          '把想法记下来，它就开始成真了。',
+          '今天也往前挪了一小步。',
+          '门牌有了，灯亮着，就很好。',
+          '和银月一起，继续建设中。'
+        ];
+        var i = -1;
+        var el = document.getElementById('phrase');
+        document.getElementById('moonBtn').addEventListener('click', function () {
+          var next;
+          do { next = Math.floor(Math.random() * phrases.length); } while (next === i);
+          i = next;
+          el.textContent = phrases[i];
+        });
+      })();
+    </script>
+  </body>
+</html>
